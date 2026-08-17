@@ -26,7 +26,7 @@
 | 你是 | 先读 |
 | --- | --- |
 | 人类 | 「你将得到什么」→ [docs/02-what-you-get.md](docs/02-what-you-get.md) |
-| 部署 AI | **[AGENTS.md](AGENTS.md)** → [docs/03-what-ai-needs.md](docs/03-what-ai-needs.md) → [docs/05-grok2api.md](docs/05-grok2api.md) |
+| 部署 AI | **[AGENTS.md](AGENTS.md)** → [docs/03-what-ai-needs.md](docs/03-what-ai-needs.md)（先让用户选 A/B/C 档并交材料）→ [docs/05-grok2api.md](docs/05-grok2api.md) |
 | 只看架构 | [docs/01-architecture.md](docs/01-architecture.md) |
 
 ```bash
@@ -109,7 +109,7 @@ CPA / CLIProxyAPI **不是**本仓库主推路径。面板目录名叫 `cpa_auth
 | [AGENTS.md](AGENTS.md) | AI 总控 |
 | [docs/01-architecture.md](docs/01-architecture.md) | 架构 |
 | [docs/02-what-you-get.md](docs/02-what-you-get.md) | 用户获得物 |
-| [docs/03-what-ai-needs.md](docs/03-what-ai-needs.md) | AI 要问用户什么 |
+| [docs/03-what-ai-needs.md](docs/03-what-ai-needs.md) | AI 进料单：用户交齐什么就能跑到哪一档 |
 | [docs/04-register-panel.md](docs/04-register-panel.md) | 注册机 |
 | [docs/05-grok2api.md](docs/05-grok2api.md) | Grok2API + 转换导入 + Guard |
 | [docs/06-egress-and-mihomo.md](docs/06-egress-and-mihomo.md) | 出口 |

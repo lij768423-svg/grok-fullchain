@@ -90,6 +90,9 @@ python3 deploy/import_to_grok2api.py \
 UI：Grok2API 前端 `/quality-guard`。  
 它是 sidecar，不是 CPA 插件。
 
+开之前先问用户：mode（建议先 `passive`）、守护哪些 node、要不要 rotate。  
+进料字段见 [03-what-ai-needs.md](03-what-ai-needs.md) §6。一键脚本不会启动 Guard。
+
 部署说明：补丁仓库 README + `docs/RECOMMENDED_DEPLOYMENT.md`。
 
 注册出口和使用出口拆开 listener。Guard 盯的是 **使用侧节点**。

@@ -26,3 +26,5 @@ Token 在 `~/grok-stack/grok-register-panel/.env.monitor`。
 ## 4. 你不会凭空得到
 
 代理、邮箱、已经注册好的号、现成的 Grok2API 管理员密码。
+
+要跑到哪一档、该交什么：见 [03-what-ai-needs.md](03-what-ai-needs.md)。

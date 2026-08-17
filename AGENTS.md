@@ -13,13 +13,18 @@
 
 ## 1. 先问用户
 
-见 [docs/03-what-ai-needs.md](docs/03-what-ai-needs.md)。最少：
+整份进料单：[docs/03-what-ai-needs.md](docs/03-what-ai-needs.md)。
 
-- Linux 主机、安装目录  
-- Grok2API 是否已经在跑（URL、admin 用户、密码文件路径）  
-- 若没有：是否允许按 [lij768423-svg/grok2api](https://github.com/lij768423-svg/grok2api) 新建一套（**不要动用户现网 compose**）  
-- 邮箱 + 代理  
-- 导入后要挂到哪些 `egress-nodes` id（使用侧节点，不要和注册端口抢同一 sticky）
+开场先让用户选档，再让他按文里的「粘贴块」回：
+
+| 档 | 交齐就能做 | 还做不到 |
+| --- | --- | --- |
+| **A** 只装面板 | 机器 + 邮箱 + ≥1 条注册代理 | 调模型 |
+| **B** 导入已有 Grok2API | A + URL / admin / 密码文件 / 可选 node id | 改现网 compose |
+| **C** 新建 Grok2API+Guard | A + 允许新目录建栈 + 使用侧 listener | 替用户 `compose up` 现网 |
+
+没选档时按 **B** 问。必填不齐不要跑 `one-click.sh`。  
+密钥只收**文件路径**，不要让用户把密码/token 打到聊天。
 
 ## 2. 禁止
 
@@ -86,9 +91,14 @@ https://github.com/chenyme/grok2api.git
 
 ## 6. 汇报格式
 
+用 [docs/03-what-ai-needs.md](docs/03-what-ai-needs.md) §11 那张确认表。最少：
+
 | 项 | 值 |
 | --- | --- |
+| 档位 | A / B / C |
 | 面板 | URL，token 文件路径（不打印 token） |
-| Grok2API | URL |
+| 邮箱 / 注册代理 | provider 测通？代理条数、是否 sticky、是否与使用侧拆开 |
+| Grok2API | URL；login 是否成功 |
 | 本次转换 | 候选 / 已存在 / 新导入 / 挂到哪些 node |
-| 还缺用户填的 | 代理 / 邮箱 / admin 密码文件 / node id |
+| Guard | off / passive / 未部署 |
+| 还缺用户填的 | 一项一行 |
