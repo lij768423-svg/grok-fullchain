@@ -1,0 +1,11 @@
+.DS_Store
+*.pyc
+.venv/
+config.json
+.env.monitor
+cpa/config.yaml
+cpa/auths/
+cpa/logs/
+cpa/plugin-data/
+cpa/plugins/*.so
+*.zip
