@@ -1,99 +1,94 @@
-# AGENTS.md — 给部署 AI 的硬性说明书
+# AGENTS.md
 
-你正在部署 **lij768423-svg/grok-fullchain**。  
-这是编排仓库，真正的代码在下游仓库。先读完本文再碰机器。
+你在部署 **lij768423-svg/grok-fullchain**。
 
-## 0. 角色
+**使用端是 Grok2API，不是 CPA。**  
+注册机产出的 json 必须转换后导入 Grok2API（`provider=grok_build`）。不要把用户带去装 CLIProxyAPI，除非用户明确只要 CPA。
 
-- **用户**得到：注册机 Web 面板 + CPA（可调用 Grok）+ 出口守护插件 UI。  
-- **你（AI）**负责：装软件、生成空配置、对齐目录、跑通健康检查。  
-- **用户自己**负责：代理、邮箱、密钥、是否对公网暴露。
+## 0. 你要交付的三件事
 
-不要替用户购买、破解或填写来路不明的账号包。用户如果自己提供 Outlook `email----pass----client_id----refresh_token` 库存，按注册机文档导入即可。
+1. 注册机面板能跑  
+2. Grok2API（用户已有或按其仓库 compose 拉起）能登录管理端  
+3. 用本仓库 `deploy/import_to_grok2api.py` 把 `xai-*.json` / `g2a-*.json` **转换并导入**，enable，挂到 egress 节点  
 
-## 1. 先问用户（缺一项就停）
+## 1. 先问用户
 
-完整清单见 [docs/03-what-ai-needs.md](docs/03-what-ai-needs.md)。最少要有：
+见 [docs/03-what-ai-needs.md](docs/03-what-ai-needs.md)。最少：
 
-1. Linux 主机（推荐 Ubuntu 22.04+ x86_64 或 arm64），能装 Docker + Python 3.10+  
-2. 用户是否允许安装系统包（`xvfb`、`python3-venv`、浏览器依赖）  
-3. 安装根目录，默认 `~/grok-stack`  
-4. 面板监听：默认 `127.0.0.1:8787`（不要擅自改成 `0.0.0.0`）  
-5. 邮箱方案：Cloudflare 临时邮 / DuckMail / Outlook RT 库存，三选一先跑通  
-6. 至少 1 条用户自有 HTTP/SOCKS 代理（或本机 Mihomo mixed 口）  
-7. 要不要一起起 CPA + 守护插件（默认 **要**）
-
-没有代理也可以把面板先装起来，但 **不要点启动注册**。
+- Linux 主机、安装目录  
+- Grok2API 是否已经在跑（URL、admin 用户、密码文件路径）  
+- 若没有：是否允许按 [lij768423-svg/grok2api](https://github.com/lij768423-svg/grok2api) 新建一套（**不要动用户现网 compose**）  
+- 邮箱 + 代理  
+- 导入后要挂到哪些 `egress-nodes` id（使用侧节点，不要和注册端口抢同一 sticky）
 
 ## 2. 禁止
 
-- 不要把 `MONITOR_TOKEN`、代理密码、refresh_token 写进 git 或聊天回显全文  
-- 不要改用户已经在跑的生产 Grok2API / `mihomo-grok-kookeey` / `8001-8011`  
-- 不要把注册机和现网使用出口配成同一个会互相抢会话的 sticky 用户名  
-- 不要在未备份的情况下覆盖 `config.json` / `proxy_pool.json`  
-- 不要声称“已注册成功”除非日志里有 SSO 且（若开了 CPA）出现 `xai-*.json`
+- 不要把 CPA 插件当主路径写进交付说明  
+- 不要把 token / 密码打到聊天  
+- 不要重启、改写用户正在跑的 Grok2API / Mihomo，除非用户点头  
+- 不要导入 `bfs=true` 的号  
+- 不要把注册机代理池指到使用侧正在扛流量的同一 listener
 
-## 3. 标准落地顺序（不可跳）
+## 3. 顺序
 
 ```text
-A. 读 README + 本文 + docs/03
-B. ./deploy/one-click.sh          # 或按 docs/04 + docs/05 手装
-C. 把用户的代理导入面板代理池并探活
-D. 配置邮箱 provider 并点「测试连接」
-E. 启动 CPA，确认插件「已注册 / 生效中」，菜单有「出口守护」
-F. 在守护插件里添加与面板相同的出口节点
-G. 面板 cpa_auto_add=true，cpa_auth_dir 与 CPA auths 对齐
-H. 先跑 1 个账号验收（docs/08）
-I. 再把 workers / 再跑 N 调到用户要的规模
+A. 读 README + 本文 + docs/05-grok2api.md
+B. ./deploy/one-click.sh          # 装注册机，克隆 grok2api / guard 源码
+C. 用户把 Grok2API + Quality Guard 按 grok2api 仓库自己跑起来
+D. 面板配邮箱、代理，先注册 1 个号
+E. python3 deploy/import_to_grok2api.py --auth-dir ... --assign-nodes ...
+F. 在 Grok2API 确认 grok_build 账号 enabled，节点有 assigned
+G. docs/08 验收一次 chat
 ```
 
-## 4. 克隆地址（只准用这些）
+## 4. 转换规则（必须按脚本做，不要手写残缺 JSON）
+
+输入（注册机）：
+
+- `cpa_auth/xai-<email>.json`：扁平，含 `access_token` / `refresh_token` / `email` / 可选 `bfs`  
+- `grok2api_auth/g2a-<email>.json`：可能是 `{"https://auth.x.ai::<client>": {key, refresh_token, email, ...}}`
+
+输出（Grok2API import）：
+
+```json
+{
+  "provider": "grok_build",
+  "name": "user@example.com",
+  "email": "user@example.com",
+  "access_token": "...",
+  "refresh_token": "...",
+  "token_type": "Bearer",
+  "id_token": "",
+  "client_id": "b1a00492-073a-47ea-816f-4c329264a828",
+  "scope": "openid profile email offline_access grok-cli:access api:access",
+  "enabled": true
+}
+```
+
+接口：
+
+- `POST /api/admin/v1/auth/login`  
+- `POST /api/admin/v1/accounts/import` multipart 字段名 `files`  
+- `PATCH /api/admin/v1/accounts/batch` `{ids, enabled:true, provider:"grok_build"}`  
+- `POST /api/admin/v1/egress-nodes/{id}/accounts` `{provider:"grok_build", ids, mode:"auto"}`
+
+已存在的 email 跳过。`bfs=true` 跳过。
+
+## 5. 克隆地址
 
 ```text
 https://github.com/lij768423-svg/grok-fullchain.git
 https://github.com/lij768423-svg/grok-register-panel.git
-https://github.com/lij768423-svg/grok2api-egress-enhancements.git
-https://github.com/router-for-me/CLIProxyAPI.git
-```
-
-插件二进制：
-
-```text
-https://github.com/lij768423-svg/grok2api-egress-enhancements/releases/latest
-```
-
-Grok2API 本体 **不是** 一键默认项。用户明确说要 Grok2API 再装：
-
-```text
 https://github.com/lij768423-svg/grok2api.git
+https://github.com/lij768423-svg/grok2api-egress-enhancements.git
 https://github.com/chenyme/grok2api.git
 ```
 
-## 5. 成功标准（你必须亲自检查）
-
-复制 [docs/08-verify.md](docs/08-verify.md) 打勾。最低：
-
-- `curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8787/` 为 `200`  
-- 未带 token 的 `POST /api/start` 为 `401`  
-- CPA 容器 healthy；插件目录存在 `grok2api-egress.so`  
-- 用 1 条代理 + 1 个邮箱跑通后，`cpa_auth/xai-*.json` 出现且含 `refresh_token`  
-- 守护 UI 能看到节点；把该账号的 `proxy_url` 绑到节点后，CPA 能完成一次 chat
-
-## 6. 回滚
-
-一键安装根目录整个删掉即可，不碰用户其它 compose。  
-若你改过现网文件：先从用户指定的 `backups/` 恢复，禁止 `docker compose down` 整个无关项目。
-
-## 7. 对用户说话的方式
-
-完成后用一张表汇报：
+## 6. 汇报格式
 
 | 项 | 值 |
 | --- | --- |
-| 面板 | URL |
-| MONITOR_TOKEN 文件 | 路径（不要打印 token 正文） |
-| CPA | URL |
-| 插件状态 | 已生效 / 失败原因 |
-| 还缺用户填的 | 代理 / 邮箱 / … |
-
-然后停下来等用户填材料，不要自己发明 Key。
+| 面板 | URL，token 文件路径（不打印 token） |
+| Grok2API | URL |
+| 本次转换 | 候选 / 已存在 / 新导入 / 挂到哪些 node |
+| 还缺用户填的 | 代理 / 邮箱 / admin 密码文件 / node id |

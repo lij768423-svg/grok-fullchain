@@ -52,7 +52,7 @@ chmod 600 config.json
 }
 ```
 
-`cpa_auth_dir` 必须和 CPA 的 auths 是 **同一个目录**，否则注册成功了 CPA 也看不见。
+`cpa_auth_dir` 只是注册落盘目录。使用前必须跑 `deploy/import_to_grok2api.py` 导入 Grok2API。不要把这个目录当成 CPA 使用端。
 
 面板环境：
 

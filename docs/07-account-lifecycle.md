@@ -33,15 +33,14 @@ Turnstile 由 Camoufox / 页面流程处理（不要另写破解器）。
 
 解码 JWT：出现 `bfs` key 则标记（与 botFlag 不是一回事）。
 
-## 6. 进入 CPA
+## 6. 转换进 Grok2API
 
-目录对齐后 CPA 看到新文件。  
-守护插件 Rebalance / 新号策略把它的 `proxy_url` 设成某个节点。
+AI 跑 `deploy/import_to_grok2api.py`：`xai-*.json` / `g2a-*.json` → `grok_build` → import → enable → assign 节点。
 
 ## 7. 使用
 
-客户端打 CPA。请求走该账号绑定的出口。  
-Guard：
+客户端打 **Grok2API**。请求走该账号绑定的 egress 节点。  
+Quality Guard：
 
 - 被动：Usage 里算 output TPS  
 - 主动：固定 prompt，看标记 / 吞吐  
@@ -53,6 +52,7 @@ Guard：
 
 | 数 | 在哪看 | 健康 |
 | --- | --- | --- |
-| CPA 文件增量 | 面板 / `ls cpa/auths` | 随任务上升 |
-| 节点 healthy | 出口守护 | ≥ min_healthy |
-| 一次真实 chat | CPA | 有正常输出，不是秒回超高 TPS |
+| 注册 json 增量 | `ls cpa_auth/xai-*.json` | 随任务上升 |
+| Grok2API 已导入 | 管理端 grok_build 列表 | 与转换脚本一致 |
+| 节点 healthy | `/quality-guard` | ≥ min_healthy |
+| 一次真实 chat | Grok2API | 有正常输出 |

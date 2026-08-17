@@ -24,16 +24,14 @@ test -f ~/grok-stack/grok-register-panel/config.json
 stat -c '%a' ~/grok-stack/grok-register-panel/config.json   # 600
 ```
 
-## CPA + 插件
+## Grok2API
 
 ```bash
-docker ps --format '{{.Names}} {{.Status}}' | grep -i cpa || true
-ls -l ~/grok-stack/cpa/plugins/grok2api-egress.so
-test -d ~/grok-stack/cpa/plugin-data/egress-guard
-test -d ~/grok-stack/cpa/auths
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8181/
+# 或用户提供的 URL。管理端应能登录。
 ```
 
-管理台：插件已注册；有「出口守护」菜单。
+转换脚本 dry-run 能扫到注册目录。导入后管理端搜得到 email，`provider=grok_build`，`enabled=true`。
 
 ## 出口
 
@@ -47,9 +45,9 @@ curl -s --max-time 20 --proxy http://127.0.0.1:PROXY_PORT https://api.ipify.org
 ## 单号（用户材料齐了才做）
 
 1. workers=1，再跑 N=1，启动  
-2. 5–15 分钟内日志出现 SSO / CPA 写文件  
-3. `ls ~/grok-stack/cpa/auths/xai-*.json` 至少 1 个  
-4. 守护里该号 `proxy_url` 非空  
-5. CPA 发一条最短 chat，有非空回复  
+2. 5–15 分钟内日志出现 SSO / 写出 xai json  
+3. `ls ~/grok-stack/grok-register-panel/cpa_auth/xai-*.json` 至少 1 个  
+4. `import_to_grok2api.py` 导入成功  
+5. Grok2API 发一条最短 chat，有非空回复  
 
 失败不要加 worker，先看 [09-troubleshooting.md](09-troubleshooting.md)。
