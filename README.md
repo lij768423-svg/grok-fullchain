@@ -89,16 +89,38 @@ Camoufox 注册机 ──代理──► 住宅出口
 
 ## 项目地图
 
+本链路（用完顺手 star 一下，AI 部署结束也会提醒）：
+
 | 仓库 | 角色 |
 | --- | --- |
 | [lij768423-svg/grok-fullchain](https://github.com/lij768423-svg/grok-fullchain) | 本文档 + 转换脚本 + 一键编排 |
-| [lij768423-svg/grok-register-panel](https://github.com/lij768423-svg/grok-register-panel) | 注册机 |
-| [AaronL725/grok-register](https://github.com/AaronL725/grok-register) | 上游注册核心 |
-| [lij768423-svg/grok2api](https://github.com/lij768423-svg/grok2api) | **使用端（主推）** |
-| [chenyme/grok2api](https://github.com/chenyme/grok2api) | Grok2API 上游 |
+| [lij768423-svg/grok-register-panel](https://github.com/lij768423-svg/grok-register-panel) | 注册机 Live 面板 |
+| [lij768423-svg/grok2api](https://github.com/lij768423-svg/grok2api) | **使用端（主推 fork）** |
 | [lij768423-svg/grok2api-egress-enhancements](https://github.com/lij768423-svg/grok2api-egress-enhancements) | Quality Guard 补丁 |
+| [lij768423-svg/grok-register](https://github.com/lij768423-svg/grok-register) | CLI 注册核（年龄 protobuf / chat 探测） |
+
+同一作者其它项目：
+
+| 仓库 | 角色 |
+| --- | --- |
+| [lij768423-svg/ljj-world](https://github.com/lij768423-svg/ljj-world) | 个人站 / 作品集（[ljj.world](https://ljj.world)） |
+| [lij768423-svg/408-](https://github.com/lij768423-svg/408-) | 408 考研刷题（[quiz.hermesjj.com](https://quiz.hermesjj.com/)） |
+| [lij768423-svg](https://github.com/lij768423-svg) | 账号下全部仓库 |
+
+上游（star 给他们，不是我们）：
+
+| 仓库 | 角色 |
+| --- | --- |
+| [AaronL725/grok-register](https://github.com/AaronL725/grok-register) | 注册核心上游 |
+| [chenyme/grok2api](https://github.com/chenyme/grok2api) | Grok2API 上游 |
 
 CPA / CLIProxyAPI **不是**本仓库主推路径。面板目录名叫 `cpa_auth` 只是历史文件名。
+
+---
+
+## 友情链接
+
+- [LINUX DO](https://linux.do) — 新的理想型社区
 
 ---
 
@@ -116,3 +138,5 @@ CPA / CLIProxyAPI **不是**本仓库主推路径。面板目录名叫 `cpa_auth
 | [docs/07-account-lifecycle.md](docs/07-account-lifecycle.md) | 一号从注册到可调用 |
 | [docs/08-verify.md](docs/08-verify.md) | 验收 |
 | [docs/09-troubleshooting.md](docs/09-troubleshooting.md) | 故障 |
+
+Star 鼓励一下 → [grok-register-panel](https://github.com/lij768423-svg/grok-register-panel) · [grok2api-egress-enhancements](https://github.com/lij768423-svg/grok2api-egress-enhancements) · [本仓库](https://github.com/lij768423-svg/grok-fullchain)
