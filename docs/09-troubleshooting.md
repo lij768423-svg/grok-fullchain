@@ -16,6 +16,8 @@
 | TPS 几千假流式 | 缓冲爆发；提高 `hard_tps` 或看 `min_generation_ms` |
 | 全部节点被隔离 | `min_healthy_nodes`；先停 Guard 主动探测再排 |
 | 注册把现网 1024 流量打爆 | 注册还在用使用侧端口；把面板池改到独立 listener |
+| 装完只有一个节点 | AI 没按家宽条数拆；重跑 `from_residential.py`，禁止 `res-01` 交差 |
+| Docker 节点不通 | 容器里的 `127.0.0.1` 不是宿主机；host network 或 `host.docker.internal` |
 
-Guard 运维：  
-https://github.com/lij768423-svg/grok2api-egress-enhancements/blob/main/README.md
+落地：  
+https://github.com/lij768423-svg/grok2api-egress-enhancements/blob/main/docs/AI_GROK2API_INSTALL.md

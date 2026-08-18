@@ -5,7 +5,9 @@
 | `one-click.sh` | 装注册机，clone Grok2API / Guard 源码 |
 | `start-panel.sh` | 启动注册面板 |
 | `import_to_grok2api.py` | **把注册 json 转成 grok_build 并导入 Grok2API** |
-| `docker-compose.yml` | 遗留 CPA 样例，**主路径不用** |
+| `../grok2api-egress-enhancements/scripts/from_residential.py` | 家宽 dump → Mihomo + 节点 + Guard 默认 |
+
+主路径见 [AI_GROK2API_INSTALL](https://github.com/lij768423-svg/grok2api-egress-enhancements/blob/main/docs/AI_GROK2API_INSTALL.md)。CPA compose 不用。
 
 ## 转换导入
 

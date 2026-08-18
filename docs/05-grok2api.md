@@ -73,25 +73,24 @@ python3 deploy/import_to_grok2api.py \
 
 ## 5. 把 Grok2API 本身跑起来
 
-一键脚本只 **clone** [lij768423-svg/grok2api](https://github.com/lij768423-svg/grok2api) 和补丁仓库，**不会**替你 `docker compose up` 现网栈。
+默认路径：用户贴完全部家宽后，AI 在**新目录**把栈拉起来（见 [AI_GROK2API_INSTALL](https://github.com/lij768423-svg/grok2api-egress-enhancements/blob/main/docs/AI_GROK2API_INSTALL.md)）。
 
-若用户还没有实例：
+1. `from_residential.py` 生成 Mihomo + `nodes.json` + `guard.json`  
+2. 起 Mihomo，测每个 listener 的出口 IP  
+3. clone [lij768423-svg/grok2api](https://github.com/lij768423-svg/grok2api)，按 `guard.json` 写 `qualityGuard`  
+4. `docker compose --profile quality-guard up -d --build`（只允许新目录）  
+5. 每个使用侧 listener 建一个 `proxyPool=false` 节点  
+6. 有号再跑转换脚本，`--assign-nodes` 填**全部**使用侧 id  
 
-1. 按其仓库 README / compose 部署  
-2. 打开 `qualityGuard.enabled`  
-3. 按 [egress-enhancements](https://github.com/lij768423-svg/grok2api-egress-enhancements) 叠补丁（v3.1.2 起官方已有基础 Guard，增量补丁见该仓库）  
-4. 管理端加 egress 节点（URL 用本机 `http://127.0.0.1:使用侧端口`）  
-5. 再跑转换脚本  
-
-若用户 **已有** 生产 Grok2API：只跑转换脚本，禁止改他的 compose。
+若用户 **已有** 生产 Grok2API 且禁止改栈：只跑转换脚本，禁止改他的 compose。
 
 ## 6. Quality Guard
 
 UI：Grok2API 前端 `/quality-guard`。  
 它是 sidecar，不是 CPA 插件。
 
-开之前先问用户：mode（建议先 `passive`）、守护哪些 node、要不要 rotate。  
-进料字段见 [03-what-ai-needs.md](03-what-ai-needs.md) §6。一键脚本不会启动 Guard。
+不要问「开不开」。使用侧 ≥3 按 lab：`passive` + `failClosed` + `softTPS=200`。  
+Rank 第一天 `DRY_RUN=true`。一键脚本只 clone，Guard 由你在新栈拉起。
 
 部署说明：补丁仓库 README + `docs/RECOMMENDED_DEPLOYMENT.md`。
 

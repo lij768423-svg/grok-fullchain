@@ -33,14 +33,16 @@ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8181/
 
 转换脚本 dry-run 能扫到注册目录。导入后管理端搜得到 email，`provider=grok_build`，`enabled=true`。
 
-## 出口
+## 出口（条数必须对得上）
+
+`egress-gen/plan.md` 里有几个 listener，就测几个口：
 
 ```bash
-curl -s --max-time 20 --proxy http://127.0.0.1:PROXY_PORT https://api.ipify.org
-# 应返回一个公网 IP
+curl -s --max-time 20 --proxy http://127.0.0.1:8301 https://api.ipify.org
 ```
 
-面板代理池对该 URL 探活为 healthy。
+Grok2API 使用侧节点数 = 使用侧 listener 数。两个节点出口 IP 相同要写进汇报。  
+`/quality-guard` 打得开。使用侧 ≥3 时 `failClosed=true`。
 
 ## 单号（用户材料齐了才做）
 

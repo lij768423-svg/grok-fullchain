@@ -9,3 +9,5 @@ cpa/logs/
 cpa/plugin-data/
 cpa/plugins/*.so
 *.zip
+residential.dump
+egress-gen/

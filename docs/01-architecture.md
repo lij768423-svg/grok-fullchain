@@ -7,7 +7,8 @@
 | **生产账号** | `grok-register-panel` | 注册、OTP、SSO、OAuth、写出 json |
 | **使用账号** | **Grok2API** + Quality Guard | 导入 `grok_build`、调度、出口质量 |
 
-面板目录 `cpa_auth/` 只是落盘名。使用端不要走 CPA。
+面板目录 `cpa_auth/` 只是落盘名。使用端不要走 CPA。  
+家宽：每条 sticky 一个 Mihomo listener + 一个 Grok2API 节点。脚本 `from_residential.py`。
 
 ## 数据流
 

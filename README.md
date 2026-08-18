@@ -2,10 +2,10 @@
 
 # Grok Fullchain
 
-**注册机 → 转成 Grok2API 账号 → Quality Guard 使用** 的全链路开源说明书。
+**家宽丢给 AI → Grok2API + Quality Guard（接近 lab）** 的全链路开源说明书。
 
 给 **人** 看：装完得到什么、点哪里。  
-给 **AI** 看：需要哪些材料、怎样把注册产物 **转换并导入 Grok2API**、怎样验收。
+给 **AI** 看：用户只贴全部家宽，按 [AI_GROK2API_INSTALL](https://github.com/lij768423-svg/grok2api-egress-enhancements/blob/main/docs/AI_GROK2API_INSTALL.md) 拆成 N 个节点并打开 Guard。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Register Panel](https://img.shields.io/badge/register-grok--register--panel-3776AB.svg)](https://github.com/lij768423-svg/grok-register-panel)
@@ -19,25 +19,41 @@
 > 仅供自有环境研究、联调与学习。遵守 xAI / 邮箱 / 代理条款和当地法律。本仓库不提供账号、代理或密钥。
 
 **主路径是 Grok2API，不是 CPA。**  
-注册机写出的 `xai-*.json` / `g2a-*.json` 必须由 AI 跑 `deploy/import_to_grok2api.py` 转成 `provider=grok_build` 再导入。CPA 只是面板的中间落盘格式，不是使用端。
+用户把全部家宽 sticky 贴给 AI。AI 必须每条开一个节点，禁止只开 `res-01`。  
+注册产物再跑 `deploy/import_to_grok2api.py` 转成 `provider=grok_build`。`cpa_auth` 只是历史目录名。
 
-## 30 秒结论
+## 一键安装提示词
+
+整段复制发给你的 AI，只改最后的家宽：
+
+```text
+按这个文档装，不要发挥：
+https://github.com/lij768423-svg/grok2api-egress-enhancements/blob/main/docs/AI_GROK2API_INSTALL.md
+
+主路径：lij768423-svg/grok2api + Quality Guard sidecar。不要装 CPA。
+家宽全部用上，每个 sticky 一个节点。禁止只开 1 个交差。
+只贴 1 条、或把多条合成一个「住宅池」，都算没装完。
+
+机器：Linux + Docker，装到 ~/grok-stack（新目录，别覆盖现网）。
+有邮箱再一起装注册机；没有也行，先把出口和 Guard 拉起来。
+
+家宽（一行一条，URL / host:port:user:pass / 带 sid 都行）：
+
+```
 
 | 你是 | 先读 |
 | --- | --- |
-| 人类 | 「你将得到什么」→ [docs/02-what-you-get.md](docs/02-what-you-get.md) |
-| 部署 AI | **[AGENTS.md](AGENTS.md)** → [docs/03-what-ai-needs.md](docs/03-what-ai-needs.md)（先让用户选 A/B/C 档并交材料）→ [docs/05-grok2api.md](docs/05-grok2api.md) |
+| 人类 | 上面那段提示词 + 全部家宽 |
+| 部署 AI | **[AGENTS.md](AGENTS.md)** → [egress AI_GROK2API_INSTALL](https://github.com/lij768423-svg/grok2api-egress-enhancements/blob/main/docs/AI_GROK2API_INSTALL.md) |
 | 只看架构 | [docs/01-architecture.md](docs/01-architecture.md) |
 
 ```bash
 git clone https://github.com/lij768423-svg/grok-fullchain.git
 cd grok-fullchain
 ./deploy/one-click.sh          # 装注册机 + 拉 Grok2API / Guard 源码
-# 用户自己把 Grok2API compose 拉起来之后：
-python3 deploy/import_to_grok2api.py \
-  --auth-dir ~/grok-stack/grok-register-panel/cpa_auth \
-  --also-dir ~/grok-stack/grok-register-panel/grok2api_auth \
-  --assign-nodes NODE_ID_1,NODE_ID_2
+# 家宽 → Mihomo + 节点：
+python3 ~/grok-stack/grok2api-egress-enhancements/scripts/from_residential.py \
+  ~/grok-stack/residential.dump --out-dir ~/grok-stack/egress-gen
 ```
 
 ---
@@ -131,7 +147,7 @@ CPA / CLIProxyAPI **不是**本仓库主推路径。面板目录名叫 `cpa_auth
 | [AGENTS.md](AGENTS.md) | AI 总控 |
 | [docs/01-architecture.md](docs/01-architecture.md) | 架构 |
 | [docs/02-what-you-get.md](docs/02-what-you-get.md) | 用户获得物 |
-| [docs/03-what-ai-needs.md](docs/03-what-ai-needs.md) | AI 进料单：用户交齐什么就能跑到哪一档 |
+| [docs/03-what-ai-needs.md](docs/03-what-ai-needs.md) | 进料：先要全部家宽，邮箱可后补 |
 | [docs/04-register-panel.md](docs/04-register-panel.md) | 注册机 |
 | [docs/05-grok2api.md](docs/05-grok2api.md) | Grok2API + 转换导入 + Guard |
 | [docs/06-egress-and-mihomo.md](docs/06-egress-and-mihomo.md) | 出口 |

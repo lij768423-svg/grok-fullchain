@@ -23,8 +23,7 @@ Token 在 `~/grok-stack/grok-register-panel/.env.monitor`。
 
 客户端打 Grok2API，不打 CPA。
 
-## 4. 你不会凭空得到
+## 4. 你只要交家宽
 
-代理、邮箱、已经注册好的号、现成的 Grok2API 管理员密码。
-
-要跑到哪一档、该交什么：见 [03-what-ai-needs.md](03-what-ai-needs.md)。
+全部 sticky 一行一条丢给 AI。AI 负责 Mihomo 分片、Grok2API 节点、Guard。  
+邮箱是注册机的，可以后补。见 [03-what-ai-needs.md](03-what-ai-needs.md)。

@@ -104,17 +104,20 @@ Grok2API source: $G2A_DIR
 Guard patches:   $EGRESS_DIR
 
 NEXT (human + AI):
-  1) Fill email + proxies in the panel. Register at least 1 account.
-  2) If Grok2API is not running, deploy $G2A_DIR yourself.
-     Do not compose-up over an existing production stack.
-  3) Convert and import:
+  0) User pastes ALL residential stickies into $STACK/residential.dump
+     python3 $EGRESS_DIR/scripts/from_residential.py \\
+       $STACK/residential.dump --out-dir $STACK/egress-gen
+     Bring up Mihomo from egress-gen/mihomo.yaml (one listener per session).
+  1) New-dir Grok2API + quality-guard profile. One Grok2API node per use listener.
+     Do not compose-up over an existing production stack. Do not install CPA.
+  2) Email optional. Then register and:
        python3 $STACK/import_to_grok2api.py \\
          --auth-dir $PANEL_DIR/cpa_auth \\
          --also-dir $PANEL_DIR/grok2api_auth \\
-         --url http://127.0.0.1:8181 \\
+         --url http://127.0.0.1:8000 \\
          --password-file /path/to/admin-password.txt \\
-         --assign-nodes NODE1,NODE2
+         --assign-nodes ALL_USE_SIDE_NODE_IDS
 
-Usage path is Grok2API, not CPA.
+https://github.com/lij768423-svg/grok2api-egress-enhancements/blob/main/docs/AI_GROK2API_INSTALL.md
 Docs: https://github.com/lij768423-svg/grok-fullchain
 EOF
